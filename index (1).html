@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="NEXORA — an AI-powered problem-solving and collaboration platform.">
+<title>NEXORA — Think. Connect. Solve. Impact.</title>
+<style>
+:root{--bg:#071426;--panel:#0e2038;--panel2:#132943;--line:#24405e;--text:#edf5ff;--muted:#9bb0c9;--blue:#55a7ff;--cyan:#55e0d0;--gold:#f4c76b;--danger:#ff7885;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#163a60 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{background:#091a2d;border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 24px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#061426;font-weight:900;font-size:22px}.brand strong{font-size:20px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+.navlabel{color:#6f8ba9;text-transform:uppercase;font-size:10px;letter-spacing:1.7px;padding:12px 10px 6px}.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#b9cbe0;padding:11px 12px;border-radius:12px;text-align:left;margin:3px 0}.nav button.active,.nav button:hover{background:#183653;color:white}.nav .ico{width:22px;text-align:center;font-size:17px}.sidefoot{margin-top:28px;padding:14px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:12px}
+main{min-width:0;padding:24px clamp(16px,3vw,42px) 60px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.crumb{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:10px;align-items:center}.avatar{width:36px;height:36px;border-radius:50%;background:#244b70;display:grid;place-items:center;font-weight:700}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:0 0 12px;letter-spacing:-1px}h2{font-size:22px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted)}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+.hero{padding:30px;border:1px solid #2c5276;border-radius:24px;background:linear-gradient(120deg,#12385b,#102743 65%,#123e4b);position:relative;overflow:hidden}.hero:after{content:"N";position:absolute;right:35px;top:-75px;font-size:280px;font-weight:900;color:#ffffff08;pointer-events:none}.hero p{max-width:650px;color:#c3d5e8}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{border:1px solid var(--line);background:#183653;color:var(--text);padding:10px 15px;border-radius:11px;font-weight:650}.btn.primary{background:linear-gradient(100deg,#55a7ff,#55e0d0);color:#061426;border:0}.btn.ghost{background:transparent}.btn.danger{border-color:#81414a;color:#ffadb5}.btn:focus,input:focus,textarea:focus,select:focus{outline:2px solid var(--cyan);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin:20px 0}.card{background:linear-gradient(160deg,#10243c,#0d1e33);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.metric{font-size:30px;font-weight:800;letter-spacing:-1px}.metric-label{color:var(--muted);font-size:12px}.module{display:flex;gap:14px;align-items:flex-start}.moduleicon{width:42px;height:42px;border-radius:13px;background:#1c3b5b;display:grid;place-items:center;font-size:21px;flex-shrink:0}
+input,textarea,select{width:100%;background:#091a2d;border:1px solid #31506e;border-radius:10px;color:var(--text);padding:11px 12px;margin:6px 0 13px}textarea{min-height:110px;resize:vertical}label{display:block;font-size:13px;color:#c4d5e7;font-weight:650}.row{display:flex;gap:12px}.row>*{flex:1}.hidden{display:none!important}.section{display:none}.section.active{display:block}.tag{display:inline-block;background:#193c56;color:#9fe8df;border:1px solid #2c6070;padding:4px 8px;border-radius:30px;font-size:11px}.list{display:grid;gap:10px}.item{padding:13px;border:1px solid var(--line);border-radius:12px;background:#0a1b2f}.itemhead{display:flex;justify-content:space-between;gap:10px;align-items:center}.item p{margin:6px 0;color:var(--muted);font-size:13px}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #34516e;border-radius:13px}
+.progress{height:8px;border-radius:20px;background:#20364e;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0}
+footer{border-top:1px solid var(--line);margin-top:38px;padding-top:18px;color:#7791ad;font-size:12px}
+.toast{position:fixed;bottom:20px;right:20px;background:#d9fff7;color:#06251f;padding:12px 16px;border-radius:12px;box-shadow:0 10px 35px #0008;z-index:20;display:none;max-width:90vw}
+.modal{position:fixed;inset:0;background:#020914cc;display:none;place-items:center;padding:18px;z-index:10}.modal.show{display:grid}.modalbox{width:min(560px,100%);background:#10243c;border:1px solid var(--line);border-radius:20px;padding:22px;max-height:90vh;overflow:auto}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{height:auto;position:relative;padding:12px}.brand{padding:4px 8px 10px}.nav{display:flex;overflow:auto;gap:5px}.navlabel,.sidefoot{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px}.nav .ico{display:none}main{padding:18px 14px 45px}.span-3,.span-4{grid-column:span 6}.span-5,.span-7,.span-8{grid-column:span 12}}
+@media(max-width:560px){.span-3,.span-4,.span-6{grid-column:span 12}.hero{padding:22px}.hero:after{font-size:160px;right:5px}.topbar{align-items:flex-start}.top-actions .btn{padding:8px}.row{display:block}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><div class="logo">N</div><div><strong>NEXORA</strong><small>THINK · CONNECT · SOLVE</small></div></div>
+  <div class="navlabel">Workspace</div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-page="dashboard"><span class="ico">⌂</span>Overview</button>
+    <button data-page="intelligence"><span class="ico">✧</span>Intelligence</button>
+    <button data-page="projects"><span class="ico">▣</span>My projects</button>
+    <button data-page="action"><span class="ico">➜</span>Action plans</button>
+    <button data-page="knowledge"><span class="ico">▤</span>Knowledge</button>
+    <button data-page="connect"><span class="ico">◎</span>Connect</button>
+    <button data-page="impact"><span class="ico">↗</span>Impact</button>
+    <div class="navlabel">Account</div>
+    <button data-page="profile"><span class="ico">◉</span>Profile & settings</button>
+    <button data-page="admin"><span class="ico">⚙</span>Admin workspace</button>
+  </nav>
+  <div class="sidefoot"><b>NEXORA WORKSPACE</b><br>Ideas become solutions when people work together.<br><br><span class="tag">Local preview mode</span></div>
+</aside>
+<main>
+<header class="topbar"><div class="crumb">NEXORA / <span id="crumb">Overview</span></div><div class="top-actions"><button class="btn ghost" id="exportBtn">Export data</button><div class="avatar" id="avatar">G</div></div></header>
+
+<section class="section active" id="dashboard">
+  <div class="hero"><div class="eyebrow">A platform for meaningful progress</div><h1>Turn problems into possibilities.</h1><p>NEXORA brings ideas, people, knowledge and practical action together. Describe a challenge, explore possible solutions, organise a project and track the difference it makes.</p><div class="actions"><button class="btn primary" data-go="intelligence">Explore a problem →</button><button class="btn ghost" data-go="projects">Open my workspace</button></div></div>
+  <div class="grid">
+    <div class="card span-3"><div class="metric" id="metricProjects">0</div><div class="metric-label">Projects created</div></div>
+    <div class="card span-3"><div class="metric" id="metricActions">0</div><div class="metric-label">Actions completed</div></div>
+    <div class="card span-3"><div class="metric" id="metricIdeas">0</div><div class="metric-label">Problems explored</div></div>
+    <div class="card span-3"><div class="metric" id="metricReports">0</div><div class="metric-label">Impact reports</div></div>
+    <div class="card span-7"><h2>Five systems. One mission.</h2><div class="list">
+      <div class="module"><div class="moduleicon">✧</div><div><h3>Intelligence</h3><div class="muted">Understand challenges and examine possible solutions.</div></div></div>
+      <div class="module"><div class="moduleicon">◎</div><div><h3>Connect</h3><div class="muted">Bring people and useful perspectives together.</div></div></div>
+      <div class="module"><div class="moduleicon">➜</div><div><h3>Action</h3><div class="muted">Turn ideas into steps, responsibilities and progress.</div></div></div>
+      <div class="module"><div class="moduleicon">▤</div><div><h3>Knowledge</h3><div class="muted">Collect learning resources and practical guidance.</div></div></div>
+      <div class="module"><div class="moduleicon">↗</div><div><h3>Impact</h3><div class="muted">Record outcomes and communicate what changed.</div></div></div>
+    </div></div>
+    <div class="card span-5"><h2>Recent activity</h2><div id="recent" class="list"><div class="empty">Your project activity will appear here.</div></div></div>
+  </div>
+</section>
+
+<section class="section" id="intelligence">
+  <div class="eyebrow">NEXORA / Intelligence</div><h1>Understand the problem.</h1><p class="muted">Describe a real challenge. NEXORA will organise your thinking into a problem brief and practical next steps. This offline version uses guided analysis, not a live AI service.</p>
+  <div class="grid"><div class="card span-7"><h2>Problem explorer</h2><label for="problemTitle">Problem title</label><input id="problemTitle" placeholder="e.g. Limited access to learning materials"><label for="problemDesc">Describe the challenge</label><textarea id="problemDesc" placeholder="Who is affected? When does it happen? What makes it difficult?"></textarea><div class="row"><div><label for="category">Area</label><select id="category"><option>Education</option><option>Health</option><option>Agriculture</option><option>Environment</option><option>Technology</option><option>Community</option><option>Business</option><option>Other</option></select></div><div><label for="urgency">Priority</label><select id="urgency"><option>Medium</option><option>High</option><option>Low</option></select></div></div><button class="btn primary" id="analyseBtn">Create problem brief</button></div>
+  <div class="card span-5"><h2>Analysis guide</h2><p class="muted">A useful problem brief should answer:</p><ol class="muted"><li>Who experiences the problem?</li><li>What causes or contributes to it?</li><li>What is already being tried?</li><li>What would a better outcome look like?</li><li>What is the smallest safe test?</li></ol><div class="tag">Think clearly · Verify facts · Test responsibly</div></div>
+  <div class="card span-12 hidden" id="analysisResult"><h2>Your problem brief</h2><div id="briefContent"></div><div class="actions"><button class="btn primary" id="saveBrief">Save as project</button><button class="btn" id="copyBrief">Copy brief</button></div></div></div>
+</section>
+
+<section class="section" id="projects">
+  <div class="eyebrow">NEXORA / Workspace</div><h1>My projects</h1><p class="muted">Keep your ideas organised and record progress as you work.</p>
+  <div class="card"><div class="row"><div><label for="projectName">Project name</label><input id="projectName" placeholder="Give your project a name"></div><div><label for="projectStatus">Status</label><select id="projectStatus"><option>Planning</option><option>In progress</option><option>Completed</option><option>On hold</option></select></div></div><label for="projectNote">Project description</label><textarea id="projectNote" placeholder="What are you trying to achieve?"></textarea><button class="btn primary" id="addProject">Create project</button></div>
+  <div class="grid"><div class="card span-12"><h2>Saved projects</h2><div id="projectList" class="list"><div class="empty">No projects yet. Create your first project above.</div></div></div></div>
+</section>
+
+<section class="section" id="action">
+  <div class="eyebrow">NEXORA / Action</div><h1>Make progress visible.</h1><p class="muted">Break a project into clear actions. Mark tasks complete as you make progress.</p>
+  <div class="card"><label for="taskText">Action step</label><input id="taskText" placeholder="What is the next practical step?"><div class="row"><div><label for="taskProject">Project</label><select id="taskProject"><option value="">General</option></select></div><div><label for="taskDue">Target date (optional)</label><input id="taskDue" type="date"></div></div><button class="btn primary" id="addTask">Add action</button></div>
+  <div class="grid"><div class="card span-12"><h2>Action tracker</h2><div id="taskList" class="list"><div class="empty">Your action steps will appear here.</div></div></div></div>
+</section>
+
+<section class="section" id="knowledge">
+  <div class="eyebrow">NEXORA / Knowledge</div><h1>Build understanding.</h1><p class="muted">A place to collect useful knowledge, research questions and learning notes for your projects.</p>
+  <div class="card"><label for="resourceTitle">Resource or note title</label><input id="resourceTitle" placeholder="What did you learn?"><label for="resourceText">Notes / key information</label><textarea id="resourceText" placeholder="Write a summary, source, useful insight or question to investigate."></textarea><label for="resourceLink">Source link (optional)</label><input id="resourceLink" type="url" placeholder="https://example.com"><button class="btn primary" id="addResource">Save knowledge note</button></div>
+  <div class="grid"><div class="card span-12"><h2>Knowledge library</h2><div id="resourceList" class="list"><div class="empty">Your saved notes will appear here.</div></div></div></div>
+</section>
+
+<section class="section" id="connect">
+  <div class="eyebrow">NEXORA / Connect</div><h1>Better ideas grow together.</h1><p class="muted">Prepare a collaboration invitation or discussion brief that you can share with teammates, classmates, mentors or community members.</p>
+  <div class="grid"><div class="card span-6"><h2>Collaboration brief</h2><label for="collabTitle">Discussion title</label><input id="collabTitle" placeholder="What would you like to discuss?"><label for="collabText">What help or perspective do you need?</label><textarea id="collabText" placeholder="Explain the challenge and how others can contribute."></textarea><button class="btn primary" id="makeInvite">Create shareable brief</button></div><div class="card span-6"><h2>Community principles</h2><ul class="muted"><li>Respect different experiences and perspectives.</li><li>Give credit for other people's contributions.</li><li>Do not publish private information without permission.</li><li>Check claims before sharing them as facts.</li><li>Keep discussions constructive and safe.</li></ul><div class="tag">Respect · Trust · Shared progress</div></div><div class="card span-12 hidden" id="inviteResult"><h2>Your collaboration brief</h2><pre id="inviteText" style="white-space:pre-wrap;color:#c9d9ea;font-family:inherit"></pre><button class="btn" id="copyInvite">Copy brief</button></div></div>
+</section>
+
+<section class="section" id="impact">
+  <div class="eyebrow">NEXORA / Impact</div><h1>Measure what matters.</h1><p class="muted">Record outcomes honestly. Separate what you completed from what you hope to achieve.</p>
+  <div class="card"><label for="reportTitle">Report title</label><input id="reportTitle" placeholder="Project outcome or milestone"><label for="reportOutcome">What changed? Include evidence where possible.</label><textarea id="reportOutcome" placeholder="What happened? Who benefited? What evidence supports the result? What remains to be done?"></textarea><button class="btn primary" id="addReport">Save impact report</button></div>
+  <div class="grid"><div class="card span-12"><h2>Impact reports</h2><div id="reportList" class="list"><div class="empty">No reports saved yet.</div></div></div></div>
+</section>
+
+<section class="section" id="profile">
+  <div class="eyebrow">NEXORA / Account</div><h1>Profile & settings</h1><p class="muted">Set the display name used in this browser. This is a local profile, not a verified online account.</p>
+  <div class="card"><label for="displayName">Display name</label><input id="displayName" placeholder="Your name"><label for="displayEmail">Email (optional display only)</label><input id="displayEmail" type="email" placeholder="you@example.com"><button class="btn primary" id="saveProfile">Save profile</button><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3>Data and privacy</h3><p class="muted">This one-file version stores your projects, notes and tasks in this browser using local storage. Other visitors cannot see your records through this file. Clearing browser data may erase them. Do not store passwords or highly sensitive information here.</p><button class="btn" id="exportBtn2">Download my data</button> <button class="btn danger" id="clearData">Clear local data</button></div>
+</section>
+
+<section class="section" id="admin">
+  <div class="eyebrow">NEXORA / Administration</div><h1>Admin workspace</h1><p class="muted">A local overview for testing the interface. This is not a protected administrator console and does not manage other users.</p>
+  <div class="grid"><div class="card span-4"><div class="metric" id="adminProjects">0</div><div class="metric-label">Local projects</div></div><div class="card span-4"><div class="metric" id="adminNotes">0</div><div class="metric-label">Knowledge notes</div></div><div class="card span-4"><div class="metric" id="adminReports">0</div><div class="metric-label">Impact reports</div></div><div class="card span-12"><h2>Platform governance checklist</h2><ul class="muted"><li>Publish clear community rules and reporting procedures.</li><li>Use role-based access control on a secure server.</li><li>Review user-submitted content and handle reports fairly.</li><li>Protect personal information and provide account deletion tools.</li><li>Keep backups, security updates and audit records.</li><li>Test accessibility, reliability and performance before launch.</li></ul><span class="tag">Administrative design reference</span></div></div>
+</section>
+<footer>NEXORA · Think clearly. Connect meaningfully. Build solutions. Create impact.<br>Single-file static website edition. Live AI, shared accounts, cloud collaboration and server administration require connected backend services.</footer>
+</main></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="confirmModal"><div class="modalbox"><h2>Clear local data?</h2><p class="muted">This removes projects, actions, notes and reports saved in this browser. Export your data first if you need a copy.</p><div class="actions"><button class="btn danger" id="confirmClear">Clear data</button><button class="btn" id="cancelClear">Cancel</button></div></div></div>
+<script>
+const KEY='nexora_workspace_v1';
+const blank={profile:{name:'',email:''},projects:[],tasks:[],ideas:[],resources:[],reports:[],activity:[]};
+let data=load(),lastBrief='';
+function load(){try{return {...blank,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(blank)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function log(msg){data.activity.unshift({text:msg,date:new Date().toLocaleString()});data.activity=data.activity.slice(0,8)}
+function go(page){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('crumb').textContent=page.charAt(0).toUpperCase()+page.slice(1);window.scrollTo({top:0,behavior:'smooth'});render()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function empty(msg){return `<div class="empty">${msg}</div>`}
+function render(){
+ document.getElementById('metricProjects').textContent=data.projects.length;document.getElementById('metricActions').textContent=data.tasks.filter(x=>x.done).length;document.getElementById('metricIdeas').textContent=data.ideas.length;document.getElementById('metricReports').textContent=data.reports.length;
+ document.getElementById('adminProjects').textContent=data.projects.length;document.getElementById('adminNotes').textContent=data.resources.length;document.getElementById('adminReports').textContent=data.reports.length;
+ document.getElementById('avatar').textContent=(data.profile.name||'G').trim().charAt(0).toUpperCase();
+ document.getElementById('displayName').value=data.profile.name||'';document.getElementById('displayEmail').value=data.profile.email||'';
+ document.getElementById('recent').innerHTML=data.activity.length?data.activity.map(a=>`<div class="item"><b>${esc(a.text)}</b><p>${esc(a.date)}</p></div>`).join(''):empty('Your project activity will appear here.');
+ document.getElementById('projectList').innerHTML=data.projects.length?data.projects.map(p=>`<div class="item"><div class="itemhead"><b>${esc(p.name)}</b><span class="tag">${esc(p.status)}</span></div><p>${esc(p.note)}</p><small class="muted">${esc(p.date)}</small><div class="actions"><button class="btn" onclick="removeItem('projects','${p.id}')">Delete</button></div></div>`).join(''):empty('No projects yet. Create your first project above.');
+ document.getElementById('taskList').innerHTML=data.tasks.length?data.tasks.map(t=>`<div class="item"><div class="itemhead"><label style="display:flex;gap:10px;align-items:center"><input style="width:auto;margin:0" type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}',this.checked)"><span style="${t.done?'text-decoration:line-through;color:#8ca4be':''}">${esc(t.text)}</span></label><button class="btn danger" onclick="removeItem('tasks','${t.id}')">×</button></div><p>${esc(t.project||'General')}${t.due?' · Due '+esc(t.due):''}</p><div class="progress"><span style="width:${t.done?100:0}%"></span></div></div>`).join(''):empty('Your action steps will appear here.');
+ document.getElementById('resourceList').innerHTML=data.resources.length?data.resources.map(r=>`<div class="item"><b>${esc(r.title)}</b><p>${esc(r.text)}</p>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener" style="color:var(--cyan)">Open source ↗</a>`:''}<div class="actions"><button class="btn danger" onclick="removeItem('resources','${r.id}')">Delete</button></div></div>`).join(''):empty('Your saved notes will appear here.');
+ document.getElementById('reportList').innerHTML=data.reports.length?data.reports.map(r=>`<div class="item"><b>${esc(r.title)}</b><p>${esc(r.text)}</p><small class="muted">${esc(r.date)}</small><div class="actions"><button class="btn danger" onclick="removeItem('reports','${r.id}')">Delete</button></div></div>`).join(''):empty('No reports saved yet.');
+ const sel=document.getElementById('taskProject'),old=sel.value;sel.innerHTML='<option value="">General</option>'+data.projects.map(p=>`<option>${esc(p.name)}</option>`).join('');sel.value=old;
+}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function removeItem(group,itemId){data[group]=data[group].filter(x=>x.id!==itemId);log('Removed an item from '+group);save();toast('Item removed')}
+function toggleTask(taskId,done){const t=data.tasks.find(x=>x.id===taskId);if(t){t.done=done;log((done?'Completed: ':'Reopened: ')+t.text);save()}}
+document.getElementById('analyseBtn').onclick=()=>{const title=document.getElementById('problemTitle').value.trim(),desc=document.getElementById('problemDesc').value.trim();if(!title||!desc)return toast('Enter a title and describe the problem first.');const category=document.getElementById('category').value,priority=document.getElementById('urgency').value;lastBrief=`PROBLEM BRIEF: ${title}\nArea: ${category}\nPriority: ${priority}\n\nDESCRIPTION\n${desc}\n\nQUESTIONS TO INVESTIGATE\n• Who is most affected, and how?\n• What are the likely causes? Verify them with evidence.\n• What solutions are already being used?\n• What would a successful improvement look like?\n\nSUGGESTED NEXT STEPS\n1. Speak respectfully with people affected by the problem.\n2. Gather reliable information and record sources.\n3. Compare possible solutions, costs and risks.\n4. Choose one small, safe test and define how to measure it.\n5. Review feedback and improve the plan.\n\nNote: This is a guided planning brief, not an expert diagnosis or live AI-generated conclusion.`;document.getElementById('briefContent').innerHTML=`<p><span class="tag">${esc(category)} · ${esc(priority)} priority</span></p><pre style="white-space:pre-wrap;color:#c9d9ea;font-family:inherit">${esc(lastBrief)}</pre>`;document.getElementById('analysisResult').classList.remove('hidden');data.ideas.push({id:id(),title,desc,category,priority,date:new Date().toLocaleDateString()});log('Explored problem: '+title);save()};
+document.getElementById('saveBrief').onclick=()=>{const title=document.getElementById('problemTitle').value.trim();data.projects.push({id:id(),name:title,note:lastBrief,status:'Planning',date:new Date().toLocaleDateString()});log('Saved problem brief as project: '+title);save();toast('Problem brief saved as a project')};
+document.getElementById('copyBrief').onclick=()=>copy(lastBrief);
+document.getElementById('addProject').onclick=()=>{const name=document.getElementById('projectName').value.trim();if(!name)return toast('Enter a project name.');data.projects.push({id:id(),name,status:document.getElementById('projectStatus').value,note:document.getElementById('projectNote').value.trim(),date:new Date().toLocaleDateString()});log('Created project: '+name);document.getElementById('projectName').value='';document.getElementById('projectNote').value='';save();toast('Project created')};
+document.getElementById('addTask').onclick=()=>{const textv=document.getElementById('taskText').value.trim();if(!textv)return toast('Enter an action step.');data.tasks.push({id:id(),text:textv,project:document.getElementById('taskProject').value,due:document.getElementById('taskDue').value,done:false});log('Added action: '+textv);document.getElementById('taskText').value='';save();toast('Action added')};
+document.getElementById('addResource').onclick=()=>{const title=document.getElementById('resourceTitle').value.trim(),textv=document.getElementById('resourceText').value.trim(),link=document.getElementById('resourceLink').value.trim();if(!title||!textv)return toast('Add a title and some notes.');data.resources.push({id:id(),title,text:textv,link});log('Saved knowledge note: '+title);['resourceTitle','resourceText','resourceLink'].forEach(x=>document.getElementById(x).value='');save();toast('Knowledge note saved')};
+document.getElementById('makeInvite').onclick=()=>{const title=document.getElementById('collabTitle').value.trim(),textv=document.getElementById('collabText').value.trim();if(!title||!textv)return toast('Add a title and explain what help you need.');const invite=`NEXORA COLLABORATION INVITATION\n${title}\n\n${textv}\n\nHow to contribute: Share relevant experience, evidence, questions or practical suggestions. Please respect privacy and give credit for contributions.\n\nCreated with NEXORA.`;document.getElementById('inviteText').textContent=invite;document.getElementById('inviteResult').classList.remove('hidden')};
+document.getElementById('copyInvite').onclick=()=>copy(document.getElementById('inviteText').textContent);
+document.getElementById('addReport').onclick=()=>{const title=document.getElementById('reportTitle').value.trim(),textv=document.getElementById('reportOutcome').value.trim();if(!title||!textv)return toast('Add a title and describe the outcome.');data.reports.push({id:id(),title,text:textv,date:new Date().toLocaleString()});log('Saved impact report: '+title);document.getElementById('reportTitle').value='';document.getElementById('reportOutcome').value='';save();toast('Impact report saved')};
+document.getElementById('saveProfile').onclick=()=>{data.profile={name:document.getElementById('displayName').value.trim(),email:document.getElementById('displayEmail').value.trim()};log('Updated local profile');save();toast('Profile saved on this device')};
+function copy(txt){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(()=>toast('Copied to clipboard')).catch(()=>toast('Copy unavailable on this browser'))}else{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('Copied')}catch(e){toast('Copy unavailable')}t.remove()}}
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nexora-my-data.json';a.click();URL.revokeObjectURL(url);toast('Your data export is ready')}
+document.getElementById('exportBtn').onclick=exportData;document.getElementById('exportBtn2').onclick=exportData;
+document.getElementById('clearData').onclick=()=>document.getElementById('confirmModal').classList.add('show');document.getElementById('cancelClear').onclick=()=>document.getElementById('confirmModal').classList.remove('show');document.getElementById('confirmClear').onclick=()=>{localStorage.removeItem(KEY);data=structuredClone(blank);document.getElementById('confirmModal').classList.remove('show');render();toast('Local data cleared')};
+render();
+</script>
+</body>
+</html>
